@@ -1,5 +1,5 @@
 // Auto-generated — do not edit by hand, see generate_site.py
-const CACHE_NAME = 'cardvault-p3-v9';
+const CACHE_NAME = 'cardvault-p3-v10';
 const PRECACHE = [
   './',
   './index.html',
