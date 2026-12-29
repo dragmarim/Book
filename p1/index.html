@@ -2671,6 +2671,18 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
+  // Ask the browser to treat this site's saved data as permanent so it is far
+  // less likely to be cleaned up when the phone is low on space or unused for a while.
+  // This only sends a request; it never reads, writes or clears any saved data.
+  try{
+    if(navigator.storage && navigator.storage.persist){
+      window.addEventListener('load', () => {
+        navigator.storage.persisted()
+          .then(already => already ? true : navigator.storage.persist())
+          .catch(() => {});
+      });
+    }
+  } catch(err){}
 </script>
 
 </body>
